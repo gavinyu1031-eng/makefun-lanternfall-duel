@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfall Duel — a harbour card duel</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="harbour" aria-hidden="true">
+  <div class="moon"></div>
+  <div class="stars"></div>
+  <div class="far-shore"></div>
+  <div class="water"></div>
+  <div class="bobbing b1"></div><div class="bobbing b2"></div><div class="bobbing b3"></div>
+  <div class="bobbing b4"></div><div class="bobbing b5"></div><div class="bobbing b6"></div>
+</div>
+
+<main id="table">
+  <!-- Keeper side -->
+  <section id="keeper-bar" class="side-bar">
+    <div class="portrait keeper-portrait" id="keeper-face" title="The Keeper">
+      <span class="portrait-glyph">♜</span>
+      <span class="portrait-name">THE KEEPER</span>
+    </div>
+    <div class="life-orb keeper-life" id="keeper-life" title="Keeper lantern-life">
+      <span class="flame">✦</span><span class="life-num" id="keeper-life-num">20</span>
+      <span class="life-label">LANTERN-LIFE</span>
+    </div>
+    <div id="keeper-hand" class="keeper-hand" aria-label="Keeper hand (face down)"></div>
+    <div class="pile-counts" id="keeper-piles"></div>
+    <div class="oil-box" id="keeper-oil" title="Keeper oil"></div>
+  </section>
+
+  <div id="intent-line" role="status">The Keeper watches the water…</div>
+
+  <!-- Board: three lanes, Keeper row above, player row below -->
+  <section id="board" aria-label="Three harbour lanes">
+    <div class="lane-labels"><span>⚓ WEST PIER</span><span>🏮 LANTERN ROW</span><span>🌊 EAST PIER</span></div>
+    <div id="keeper-row" class="board-row"></div>
+    <div id="lane-divider"><span id="round-badge">ROUND 1</span></div>
+    <div id="player-row" class="board-row"></div>
+  </section>
+
+  <div id="log-line" role="status" aria-live="polite">Light your lanterns. First to snuff the other side wins.</div>
+
+  <!-- Player side -->
+  <section id="player-bar" class="side-bar">
+    <div class="portrait player-portrait">
+      <span class="portrait-glyph">♟</span>
+      <span class="portrait-name">YOU · LAMPLIGHTER</span>
+    </div>
+    <div class="life-orb player-life" id="player-life" title="Your lantern-life">
+      <span class="flame">✦</span><span class="life-num" id="player-life-num">20</span>
+      <span class="life-label">LANTERN-LIFE</span>
+    </div>
+    <div class="oil-box" id="player-oil" title="Your oil: spend it to play cards"></div>
+    <div id="player-hand" class="player-hand" aria-label="Your hand"></div>
+    <div class="turn-controls">
+      <div class="pile-counts" id="player-piles"></div>
+      <button id="end-turn" type="button">END TURN ⏎</button>
+      <div class="keys-hint">1–5 select card · Enter end turn · Esc cancel</div>
+    </div>
+  </section>
+</main>
+
+<div id="fx-layer" aria-hidden="true"></div>
+
+<!-- Title screen -->
+<div id="title-screen" class="overlay">
+  <div class="title-card">
+    <div class="title-lanterns"><span>🏮</span><span class="big">🏮</span><span>🏮</span></div>
+    <h1>LANTERNFALL<br><em>DUEL</em></h1>
+    <p class="tagline">A card duel on a lantern-lit harbour. Spend <b>oil</b>, summon harbour spirits
+      to three piers, and snuff the Keeper's 20 lantern-life before he snuffs yours.</p>
+    <div class="howto">
+      <div><b>1 · PLAY</b><span>Click a card, then a glowing pier. Oil grows +1 each round (max 6).</span></div>
+      <div><b>2 · FIGHT</b><span>Click a ready spirit, then its target. Empty pier opposite = strike the face. 🛡 Guard must be fought first.</span></div>
+      <div><b>3 · COMBINE</b><span>Same-sigil allies feed <b>Surge</b>. Spark, Tide, Draw and Swift bend every hand.</span></div>
+    </div>
+    <div class="sigil-legend" id="sigil-legend"></div>
+    <div class="difficulty">
+      <button id="diff-calm" type="button" class="diff-btn chosen">🌙 CALM<small>Keeper · 20 life</small></button>
+      <button id="diff-storm" type="button" class="diff-btn">⛈ STORM<small>Keeper · 24 life, +1 oil</small></button>
+    </div>
+    <button id="start-btn" type="button">LIGHT THE LANTERNS ▶</button>
+    <p class="title-foot">Keyboard: 1–5 select · Enter end turn · Esc cancel &nbsp;·&nbsp; Sound on for harbour chimes</p>
+  </div>
+</div>
+
+<!-- End screen (win / loss) -->
+<div id="end-screen" class="overlay hidden">
+  <div class="end-card">
+    <div class="end-lanterns" id="end-lanterns"></div>
+    <h1 id="end-title">ALL LANTERNS LIT</h1>
+    <p id="end-text"></p>
+    <div class="end-stats" id="end-stats"></div>
+    <button id="again-btn" type="button">DUEL AGAIN ↻</button>
+  </div>
+</div>
+
+<p id="sr-status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
